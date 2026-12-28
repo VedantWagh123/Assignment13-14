@@ -1,0 +1,674 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>PSK IT Solutions – Employee Management</title>
+    <style>
+        :root {
+            --y: #f5b800;
+            --yd: #d49b00;
+            --yl: #fff9df;
+            --ink: #1f1f1f;
+            --muted: #5a5a5a;
+            --line: #ece2b8;
+        }
+
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+            font-family: "Segoe UI", Arial, sans-serif;
+        }
+
+        html {
+            scroll-behavior: smooth;
+        }
+
+        body {
+            background: #fffdf5;
+            color: var(--ink);
+            line-height: 1.5;
+        }
+
+        a {
+            color: #8a6400;
+            text-decoration: none;
+        }
+
+        header {
+            background: var(--y);
+            padding: 26px 16px;
+            text-align: center;
+            border-bottom: 4px solid var(--yd);
+        }
+
+        .logo {
+            background: #fff;
+            display: inline-block;
+            padding: 6px 14px;
+            border-radius: 10px;
+            margin-bottom: 10px;
+            box-shadow: 0 2px 8px rgba(0, 0, 0, .08);
+        }
+
+        .logo img {
+            max-height: 54px;
+            display: block;
+        }
+
+        header h1 {
+            font-size: 1.9rem;
+            color: var(--ink);
+        }
+
+        header p {
+            font-size: .98rem;
+            color: #332a00;
+        }
+
+        nav {
+            background: #fff;
+            border-bottom: 1px solid var(--line);
+            padding: 10px;
+            text-align: center;
+            position: sticky;
+            top: 0;
+            z-index: 10;
+        }
+
+        nav a {
+            display: inline-block;
+            margin: 2px 6px;
+            padding: 5px 12px;
+            border-radius: 20px;
+            font-weight: 600;
+            font-size: .9rem;
+            color: var(--ink);
+        }
+
+        nav a:hover {
+            background: var(--y);
+        }
+
+        main {
+            max-width: 1040px;
+            margin: 24px auto;
+            padding: 0 14px;
+        }
+
+        .card {
+            background: #fff;
+            border: 1px solid var(--line);
+            border-top: 4px solid var(--y);
+            border-radius: 10px;
+            padding: 20px;
+            margin-bottom: 20px;
+            box-shadow: 0 3px 10px rgba(180, 135, 0, .08);
+        }
+
+        .card h2 {
+            font-size: 1.25rem;
+            margin-bottom: 12px;
+            padding-bottom: 6px;
+            border-bottom: 1px solid var(--line);
+        }
+
+        .tag {
+            display: inline-block;
+            background: var(--yl);
+            border: 1px solid var(--y);
+            color: #6e5000;
+            font-size: .72rem;
+            font-weight: 700;
+            padding: 2px 9px;
+            border-radius: 20px;
+            margin-bottom: 6px;
+            text-transform: uppercase;
+        }
+
+        mark {
+            background: #ffef99;
+            padding: 0 4px;
+            border-radius: 3px;
+        }
+
+        .grid-2 {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 16px;
+        }
+
+        .grid-3 {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 14px;
+        }
+
+        ul,
+        ol {
+            padding-left: 20px;
+            color: var(--muted);
+        }
+
+        li {
+            margin-bottom: 5px;
+        }
+
+        .links {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 10px;
+        }
+
+        .links a {
+            background: var(--yl);
+            border: 1px solid var(--y);
+            padding: 8px 14px;
+            border-radius: 6px;
+            font-weight: 600;
+            color: var(--ink);
+        }
+
+        .links a:hover {
+            background: var(--y);
+        }
+
+        fieldset {
+            border: 1px solid var(--line);
+            border-radius: 8px;
+            padding: 14px;
+            margin-bottom: 14px;
+            background: #fffef9;
+        }
+
+        legend {
+            font-weight: 700;
+            color: #7a5800;
+            padding: 0 6px;
+            font-size: .92rem;
+        }
+
+        label {
+            display: block;
+            font-size: .88rem;
+            font-weight: 600;
+            margin-bottom: 4px;
+        }
+
+        input,
+        select,
+        textarea {
+            width: 100%;
+            padding: 9px 10px;
+            border: 1px solid #d9cfa3;
+            border-radius: 6px;
+            font-size: .92rem;
+            background: #fff;
+        }
+
+        input:focus,
+        select:focus,
+        textarea:focus {
+            outline: none;
+            border-color: var(--yd);
+            box-shadow: 0 0 0 3px rgba(245, 184, 0, .22);
+        }
+
+        input[type="radio"],
+        input[type="checkbox"] {
+            width: auto;
+            accent-color: var(--yd);
+            margin-right: 4px;
+        }
+
+        input[type="color"] {
+            height: 40px;
+            padding: 2px;
+            cursor: pointer;
+        }
+
+        input[type="range"] {
+            border: none;
+            padding: 0;
+            accent-color: var(--yd);
+        }
+
+        .opts {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 14px;
+        }
+
+        .opts label {
+            display: flex;
+            align-items: center;
+            font-weight: 500;
+            margin: 0;
+            cursor: pointer;
+        }
+
+        .btns {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 10px;
+        }
+
+        button {
+            padding: 10px 22px;
+            border: none;
+            border-radius: 6px;
+            font-weight: 700;
+            cursor: pointer;
+            font-size: .93rem;
+        }
+
+        .btn-y {
+            background: var(--y);
+            color: var(--ink);
+        }
+
+        .btn-y:hover {
+            background: var(--yd);
+        }
+
+        .btn-w {
+            background: #fff;
+            color: var(--ink);
+            border: 1px solid #c9bc82;
+        }
+
+        .btn-w:hover {
+            background: var(--yl);
+        }
+
+        .tbl-wrap {
+            overflow-x: auto;
+        }
+
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            min-width: 780px;
+            font-size: .9rem;
+        }
+
+        th,
+        td {
+            border: 1px solid var(--line);
+            padding: 10px 8px;
+            text-align: center;
+        }
+
+        thead th {
+            background: var(--y);
+            color: var(--ink);
+            font-weight: 700;
+        }
+
+        tbody tr:nth-child(even) {
+            background: #fffbf0;
+        }
+
+        tfoot td {
+            background: var(--yl);
+            font-weight: 700;
+        }
+
+        .ok {
+            background: #e8f7ec;
+            color: #166534;
+            padding: 3px 9px;
+            border-radius: 12px;
+            font-weight: 700;
+            font-size: .82rem;
+        }
+
+        .no {
+            background: #fdecec;
+            color: #991b1b;
+            padding: 3px 9px;
+            border-radius: 12px;
+            font-weight: 700;
+            font-size: .82rem;
+        }
+
+        .sum-box {
+            background: var(--yl);
+            border: 1px solid var(--y);
+            border-radius: 8px;
+            padding: 14px;
+            text-align: center;
+        }
+
+        .sum-box h3 {
+            font-size: .88rem;
+            color: var(--muted);
+        }
+
+        .sum-box p {
+            font-size: 1.7rem;
+            font-weight: 800;
+            color: var(--ink);
+        }
+
+        .contact {
+            background: var(--yl);
+            border-radius: 8px;
+            padding: 12px;
+            text-align: center;
+            border: 1px solid var(--line);
+        }
+
+        footer {
+            background: var(--y);
+            color: var(--ink);
+            text-align: center;
+            padding: 14px;
+            font-weight: 600;
+            font-size: .9rem;
+            border-top: 3px solid var(--yd);
+            margin-top: 24px;
+        }
+
+        @media (max-width: 680px) {
+
+            .grid-2,
+            .grid-3 {
+                grid-template-columns: 1fr;
+            }
+
+            .card {
+                padding: 15px;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+    <header>
+        <a class="logo" href="https://ibb.co/HTzk6bXm" target="_blank">
+            <img src="https://i.ibb.co/YBkqm1bv/PSK-Technologies-Colourful-Logo.png" alt="PSK Technologies Logo">
+        </a>
+        <h1>PSK IT Solutions</h1>
+        <p>Welcome to PSK IT Solutions &bull; Your Technology Partner</p>
+    </header>
+
+    <nav>
+        <a href="#about">About</a>
+        <a href="#services">Services</a>
+        <a href="#register">Register</a>
+        <a href="#attendance">Attendance</a>
+        <a href="#contact">Contact</a>
+    </nav>
+
+    <main>
+        <!-- Day 12: Company Profile -->
+        <section id="about" class="card">
+            <span class="tag">Day 12</span>
+            <h2>About Our Company</h2>
+            <p>PSK IT Solutions is a leading IT company providing <b>innovative technology solutions</b> to businesses.
+                We specialize in <i>web development, software development</i> and <mark>digital transformation</mark>.
+            </p>
+            <p style="margin-top:8px;color:var(--muted)">Our mission is to deliver high-quality software solutions and
+                help businesses grow using modern technologies.</p>
+        </section>
+
+        <section id="services" class="grid-2">
+            <div class="card">
+                <h2>Our IT Services</h2>
+                <ul>
+                    <li>Web Development</li>
+                    <li>Mobile App Development</li>
+                    <li>Software Development</li>
+                    <li>Cloud Computing</li>
+                    <li>Cyber Security</li>
+                    <li>UI/UX Design</li>
+                </ul>
+            </div>
+            <div class="card">
+                <h2>Software Development Process</h2>
+                <ol>
+                    <li>Requirement Analysis</li>
+                    <li>Planning and Designing</li>
+                    <li>Development</li>
+                    <li>Testing and Debugging</li>
+                    <li>Deployment</li>
+                    <li>Maintenance</li>
+                </ol>
+            </div>
+        </section>
+
+        <section class="card">
+            <h2>Useful Website Links</h2>
+            <div class="links">
+                <a href="https://www.pskitservices.com/" target="_blank">PSK Technologies Website</a>
+                <a href="https://developer.mozilla.org/en-US/docs/Web/HTML" target="_blank">MDN HTML Documentation</a>
+                <a href="https://www.pskitservices.com/contact" target="_blank">Contact Page</a>
+            </div>
+        </section>
+
+        <!-- Day 13 & 14: Part 1 - Employee Registration Form -->
+        <section id="register" class="card">
+            <span class="tag">Day 13 &amp; 14 – Part 1</span>
+            <h2>Employee Registration Form</h2>
+            <form action="#" method="post">
+                <fieldset>
+                    <legend>Personal &amp; Job Details</legend>
+                    <div class="grid-2">
+                        <div>
+                            <label for="name">Employee Name *</label>
+                            <input type="text" id="name" name="name" placeholder="Enter full name" required autofocus>
+                        </div>
+                        <div>
+                            <label for="empId">Employee ID *</label>
+                            <input type="text" id="empId" name="empId" placeholder="EMP001" minlength="4" maxlength="10"
+                                required>
+                        </div>
+                        <div>
+                            <label for="email">Email *</label>
+                            <input type="email" id="email" name="email" placeholder="name@pskit.com" required>
+                        </div>
+                        <div>
+                            <label for="pass">Password *</label>
+                            <input type="password" id="pass" name="password" placeholder="6-16 characters" minlength="6"
+                                maxlength="16" required>
+                        </div>
+                        <div>
+                            <label for="doj">Date of Joining *</label>
+                            <input type="date" id="doj" name="doj" required>
+                        </div>
+                        <div>
+                            <label for="mobile">Mobile Number *</label>
+                            <input type="tel" id="mobile" name="mobile" placeholder="10-digit number"
+                                pattern="[6-9][0-9]{9}" maxlength="10" required>
+                        </div>
+                        <div>
+                            <label for="dept">Department *</label>
+                            <input list="depts" id="dept" name="department" placeholder="Choose department" required>
+                            <datalist id="depts">
+                                <option value="IT">
+                                <option value="HR">
+                                <option value="Finance">
+                                <option value="Marketing">
+                                <option value="Sales">
+                            </datalist>
+                        </div>
+                        <div>
+                            <label for="type">Employment Type *</label>
+                            <select id="type" name="type" required>
+                                <option value="">-- Select --</option>
+                                <option>Full-Time</option>
+                                <option>Part-Time</option>
+                                <option>Internship</option>
+                            </select>
+                        </div>
+                        <div>
+                            <label for="salary">Salary Expectation (&#8377;) *</label>
+                            <input type="number" id="salary" name="salary" placeholder="10000 - 200000" min="10000"
+                                max="200000" required>
+                        </div>
+                        <div>
+                            <label for="color">Profile Colour</label>
+                            <input type="color" id="color" name="color" value="#f5b800">
+                        </div>
+                    </div>
+                </fieldset>
+
+                <fieldset>
+                    <legend>Gender</legend>
+                    <div class="opts">
+                        <label><input type="radio" name="gender" value="Male" required> Male</label>
+                        <label><input type="radio" name="gender" value="Female"> Female</label>
+                        <label><input type="radio" name="gender" value="Other"> Other</label>
+                    </div>
+                </fieldset>
+
+                <fieldset>
+                    <legend>Skills</legend>
+                    <div class="opts">
+                        <label><input type="checkbox" name="skills" value="HTML"> HTML</label>
+                        <label><input type="checkbox" name="skills" value="CSS"> CSS</label>
+                        <label><input type="checkbox" name="skills" value="JS"> JavaScript</label>
+                        <label><input type="checkbox" name="skills" value="React"> React</label>
+                        <label><input type="checkbox" name="skills" value="Node"> Node.js</label>
+                    </div>
+                </fieldset>
+
+                <fieldset>
+                    <legend>Experience &amp; Address</legend>
+                    <div style="margin-bottom:12px">
+                        <label for="exp">Experience (0 – 20 Years)</label>
+                        <input type="range" id="exp" name="experience" min="0" max="20" value="2">
+                    </div>
+                    <div>
+                        <label for="addr">Address *</label>
+                        <textarea id="addr" name="address" rows="3" placeholder="Enter complete address"
+                            required></textarea>
+                    </div>
+                </fieldset>
+
+                <div class="btns">
+                    <button type="submit" class="btn-y">Register Employee</button>
+                    <button type="reset" class="btn-w">Reset</button>
+                </div>
+            </form>
+        </section>
+
+        <!-- Day 13 & 14: Part 2 & 3 - Attendance Table & Summary -->
+        <section id="attendance" class="card">
+            <span class="tag">Day 13 &amp; 14 – Part 2 &amp; 3</span>
+            <h2>Employee Attendance Report</h2>
+            <div class="tbl-wrap">
+                <table>
+                    <thead>
+                        <tr>
+                            <th rowspan="2">Employee ID</th>
+                            <th rowspan="2">Name</th>
+                            <th rowspan="2">Department</th>
+                            <th rowspan="2">Date</th>
+                            <th colspan="2">Attendance Time</th>
+                            <th rowspan="2">Status</th>
+                            <th rowspan="2">Working Hours</th>
+                        </tr>
+                        <tr>
+                            <th>Check-in</th>
+                            <th>Check-out</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr>
+                            <td>EMP001</td>
+                            <td>Rahul Sharma</td>
+                            <td>IT</td>
+                            <td>28-12-2026</td>
+                            <td>09:00 AM</td>
+                            <td>06:00 PM</td>
+                            <td><span class="ok">Present</span></td>
+                            <td>9 Hours</td>
+                        </tr>
+                        <tr>
+                            <td>EMP002</td>
+                            <td>Priya Patil</td>
+                            <td>HR</td>
+                            <td>28-12-2026</td>
+                            <td>09:15 AM</td>
+                            <td>06:15 PM</td>
+                            <td><span class="ok">Present</span></td>
+                            <td>9 Hours</td>
+                        </tr>
+                        <tr>
+                            <td>EMP003</td>
+                            <td>Amit Verma</td>
+                            <td>Finance</td>
+                            <td>28-12-2026</td>
+                            <td>-</td>
+                            <td>-</td>
+                            <td><span class="no">Absent</span></td>
+                            <td>0 Hours</td>
+                        </tr>
+                        <tr>
+                            <td>EMP004</td>
+                            <td>Neha Singh</td>
+                            <td>Marketing</td>
+                            <td>28-12-2026</td>
+                            <td>09:30 AM</td>
+                            <td>06:30 PM</td>
+                            <td><span class="ok">Present</span></td>
+                            <td>9 Hours</td>
+                        </tr>
+                        <tr>
+                            <td>EMP005</td>
+                            <td>Rohit Kumar</td>
+                            <td>Sales</td>
+                            <td>28-12-2026</td>
+                            <td>10:00 AM</td>
+                            <td>07:00 PM</td>
+                            <td><span class="ok">Present</span></td>
+                            <td>9 Hours</td>
+                        </tr>
+                    </tbody>
+                    <tfoot>
+                        <tr>
+                            <td colspan="4">Summary</td>
+                            <td colspan="2">Total Employees: 5</td>
+                            <td>Present: 4</td>
+                            <td>Absent: 1</td>
+                        </tr>
+                    </tfoot>
+                </table>
+            </div>
+
+            <div class="grid-3" style="margin-top:16px">
+                <div class="sum-box">
+                    <h3>Total Employees</h3>
+                    <p>5</p>
+                </div>
+                <div class="sum-box">
+                    <h3>Present Employees</h3>
+                    <p style="color:#166534">4</p>
+                </div>
+                <div class="sum-box">
+                    <h3>Absent Employees</h3>
+                    <p style="color:#991b1b">1</p>
+                </div>
+            </div>
+        </section>
+
+        <!-- Contact -->
+        <section id="contact" class="card">
+            <h2>Contact Us</h2>
+            <div class="grid-3">
+                <div class="contact"><strong>Email</strong><br>psktech@gmail.com</div>
+                <div class="contact"><strong>Phone</strong><br>+91 9876543210</div>
+                <div class="contact"><strong>Location</strong><br>Nagpur, Maharashtra, India</div>
+            </div>
+        </section>
+    </main>
+
+    <footer>&copy; 2026 PSK Technologies. All Rights Reserved.</footer>
+</body>
+
+</html>
